@@ -1,0 +1,111 @@
+{
+  "name": "mashal-ai",
+  "version": "3.1.0",
+  "description": "Mashal AI - Your Intelligent AI Companion",
+  "author": "Mashal Khan",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mashalkhanrana390/Mashal-ai.git"
+  },
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "vite",
+    "build": "vite build",
+    "desktop": "npm run build && electron .",
+    "dist": "npm run build && electron-builder --win nsis portable --x64",
+    "test": "node tests/verify.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/cli": "^6.2.4",
+    "@capacitor/core": "^6.2.4",
+    "@fontsource/inter": "^6.0.1",
+    "@fontsource/sora": "^6.0.1",
+    "call-bind-apply-helpers": "^1.0.2",
+    "docx": "^9.21.0",
+    "electron-updater": "^6.3.9",
+    "exceljs": "^4.4.0",
+    "framer-motion": "^11.15.0",
+    "jszip": "^3.10.2",
+    "katex": "^0.16.21",
+    "lucide-react": "^0.468.0",
+    "mammoth": "^1.8.0",
+    "pdf-parse": "^1.1.1",
+    "pdfkit": "^0.21.0",
+    "pptxgenjs": "^4.0.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^9.0.1",
+    "react-syntax-highlighter": "^15.6.1",
+    "rehype-katex": "^7.0.0",
+    "remark-gfm": "^4.0.0",
+    "three": "^0.188.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0",
+    "vite": "^6.4.6"
+  },
+  "build": {
+    "appId": "com.mashalkhan.mashalai",
+    "productName": "Mashal AI",
+    "afterPack": "electron/afterPack.js",
+    "files": [
+      "server.js",
+      "services/**",
+      "public/**",
+      "electron/**",
+      "!electron/afterPack.js"
+    ],
+    "extraResources": [
+      { "from": "node_modules/archiver-utils", "to": "node_modules/archiver-utils" },
+      { "from": "node_modules/balanced-match", "to": "node_modules/balanced-match" },
+      { "from": "node_modules/bluebird", "to": "node_modules/bluebird" },
+      { "from": "node_modules/brace-expansion", "to": "node_modules/brace-expansion" },
+      { "from": "node_modules/builder-util-runtime", "to": "node_modules/builder-util-runtime" },
+      { "from": "node_modules/call-bind-apply-helpers", "to": "node_modules/call-bind-apply-helpers" },
+      { "from": "node_modules/es-abstract-get", "to": "node_modules/es-abstract-get" },
+      { "from": "node_modules/fs-extra", "to": "node_modules/fs-extra" },
+      { "from": "node_modules/jsonfile", "to": "node_modules/jsonfile" },
+      { "from": "node_modules/minimatch", "to": "node_modules/minimatch" },
+      { "from": "node_modules/nanoid", "to": "node_modules/nanoid" },
+      { "from": "node_modules/rimraf", "to": "node_modules/rimraf" },
+      { "from": "node_modules/semver", "to": "node_modules/semver" },
+      { "from": "node_modules/side-channel-list", "to": "node_modules/side-channel-list" },
+      { "from": "node_modules/side-channel-map", "to": "node_modules/side-channel-map" },
+      { "from": "node_modules/side-channel-weakmap", "to": "node_modules/side-channel-weakmap" },
+      { "from": "node_modules/universalify", "to": "node_modules/universalify" }
+    ],
+    "icon": "public/icon.ico",
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "artifactName": "Mashal-AI-${arch}.${ext}",
+      "icon": "public/icon.ico",
+      "signAndEditExecutable": false,
+      "signDlls": false
+    },
+    "nsis": {
+      "artifactName": "Mashal-AI-Setup.exe",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "portable": {
+      "artifactName": "Mashal-AI-Portable.exe"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "mashalkhanrana390",
+      "repo": "Mashal-ai"
+    }
+  },
+  "allowScripts": {
+    "electron@33.4.11": true,
+    "esbuild@0.25.12": true
+  }
+}
